@@ -235,11 +235,10 @@ has _site/404.html 'href="/"' "404 links home"
 
 **Content contract:**
 - Front matter: `title: "Diffusion Models for Generative Modeling"`, `description: "Why denoising step by step works, and the U-Net behind DDPM."`, `category: reviews`, `tags: [diffusion, generative]`, `tldr` (≤ 2 sentences), `paper: {title: "Denoising Diffusion Probabilistic Models", authors: "Ho, Jain, Abbeel", venue: "NeurIPS 2020", arxiv: "https://arxiv.org/abs/2006.11239", code: "https://github.com/hojonathanho/diffusion"}`.
-- `##` sections: The core idea · The forward process · The reverse process and training objective · Noise schedules · Architecture · Improvements · My take.
+- `##` sections: The core idea · The forward process · The reverse process and training objective · Noise schedules · Architecture · Improvements.
 - Must keep every point from the original: step-by-step denoising rationale (the `<aside>` quote becomes a `{: .callout}` blockquote), the three output parameterizations (mean / original image / noise — noise chosen), linear vs cosine schedule problems, U-Net with residual + down/up-sampling and sinusoidal time embedding, Dhariwal & Nichol changes (depth over width, more attention heads, BigGAN residual blocks, AdaGN, classifier guidance mentioned briefly).
 - Equations: forward step \(q(x_t\mid x_{t-1})\), closed form \(q(x_t\mid x_0)\) with \(\bar\alpha_t\), simplified loss \(\lVert \epsilon-\epsilon_\theta(x_t,t)\rVert^2\). Values must match the DDPM paper (\(T=1000\), \(\beta_1=10^{-4}\) → \(\beta_T=0.02\) linear).
 - Margin notes: cite Improved DDPM (Nichol & Dhariwal 2021, arXiv 2102.09672) for cosine schedule; Diffusion Models Beat GANs (Dhariwal & Nichol 2021, arXiv 2105.05233) for architecture changes; Sohl-Dickstein et al. 2015 (arXiv 1503.03585) for the original quote's source.
-- "My take": 2–4 sentences, clearly the owner's perspective; keep it modest and mark it for the owner to rewrite in their own words.
 - U-Net figure: keep the existing image via `figure.html` with credit caption, or drop it; do not invent a figure.
 
 - [ ] **Step 1: Add checks**
@@ -249,7 +248,7 @@ P=_site/reviews/diffusion-models/index.html
 has $P 'arxiv.org/abs/2006.11239' "DDPM arXiv"
 hasnt $P '2112.10752' "LDM link removed"
 hasnt $P '<aside>' "no Notion aside"
-count_is $P '<h2 id=' 7 "7 sections"
+count_is $P '<h2 id=' 6 "6 sections"
 has $P 'class="callout"' "callout"
 D=$(dom /reviews/diffusion-models/); count_is <(echo "$D") '<aside class="sidenote"' 3 "3 sidenotes"
 ```
@@ -257,7 +256,7 @@ D=$(dom /reviews/diffusion-models/); count_is <(echo "$D") '<aside class="sideno
 - [ ] **Step 2: Run → FAIL. Rewrite the post.**
 - [ ] **Step 3: Run → PASS; take 1440 and 375 screenshots and Read them.**
 - [ ] **Step 4: Commit** `feat: migrate diffusion post to full DDPM review`.
-- [ ] **Step 5: Owner gate** — show the owner the rendered post (`script/site.sh serve`, http://localhost:4000/reviews/diffusion-models/) and ask them to check accuracy and rewrite "My take". Apply their edits, re-run checks, commit.
+- [ ] **Step 5: Owner gate** — show the owner the rendered post (`script/site.sh serve`, http://localhost:4000/reviews/diffusion-models/) and ask them to check accuracy. Apply their edits, re-run checks, commit.
 
 ---
 

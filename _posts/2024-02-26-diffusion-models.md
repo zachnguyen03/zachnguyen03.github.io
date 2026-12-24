@@ -14,7 +14,7 @@ paper:
 
 ## The core idea
 
-Diffusion models generate data by learning to reverse a gradual corruption process. The idea comes from nonequilibrium thermodynamics, and the paper that introduced it puts it this way:[^1]
+Diffusion models generate data by learning to reverse a gradual corruption process. The idea comes from nonequilibrium thermodynamics, and Sohl-Dickstein et al. describe it roughly as follows (a paraphrase, not a quotation):[^1]
 
 > The essential idea is to systematically and slowly destroy structure in a data distribution through an iterative forward diffusion process. We then learn a reverse diffusion process that restores structure in data, yielding a highly flexible and tractable generative model of the data.
 {: .callout}
@@ -66,7 +66,7 @@ They proposed a cosine schedule, defined through $$\bar\alpha_t$$, that degrades
 
 The network $$\epsilon_\theta$$ is a U-Net: an encoder that downsamples, a bottleneck in the middle, and a decoder that upsamples, with skip connections between matching resolutions. DDPM builds it from residual blocks combined with downsampling and upsampling blocks.
 
-{% include figure.html src="https://miro.medium.com/v2/resize:fit:1084/1*KgT9m7wgbxyCWqmPqETCyQ.png" caption="A U-Net. Image: U-Net diagram, via Medium." alt="Diagram of a U-Net with downsampling and upsampling paths joined by skip connections" %}
+{% include figure.html src="https://miro.medium.com/v2/resize:fit:1084/1*KgT9m7wgbxyCWqmPqETCyQ.png" caption="The diffusion pipeline: a forward process that adds noise step by step and a reverse process that removes it, with a U-Net as the denoiser. The figure does not show the U-Net internals or its skip connections. Image: via Medium." alt="Diagram of forward noising and reverse denoising with a U-Net as the denoising network" %}
 
 Different amounts of noise are added at different time steps, so the network must know which step it is denoising. A sinusoidal embedding of $$t$$, the same kind used for positions in Transformers, is fed into every residual block to keep track of the time step.
 
@@ -79,12 +79,6 @@ Dhariwal and Nichol later proposed several updates to this architecture:[^3]
 - Use Adaptive Group Normalization (AdaGN).
 - Classifier guidance, which steers sampling with the gradients of a classifier. This is a topic of its own, so I leave it out here.
 
-## My take
-
-DDPM is appealing because the recipe is so simple: a fixed noising process, one network, and a plain regression loss. The price is sampling speed, since generation needs many sequential network evaluations. Much of the later work, including the schedule and architecture changes above, is about getting better samples from the same basic recipe.
-
-<!-- TODO(owner): rewrite "My take" in your own words -->
-
-[^1]: Sohl-Dickstein et al., ["Deep Unsupervised Learning using Nonequilibrium Thermodynamics"](https://arxiv.org/abs/1503.03585) (2015). The callout paraphrases the idea from its abstract rather than quoting it verbatim.
+[^1]: Sohl-Dickstein et al., ["Deep Unsupervised Learning using Nonequilibrium Thermodynamics"](https://arxiv.org/abs/1503.03585) (2015). The callout paraphrases the idea from its abstract.
 [^2]: Nichol and Dhariwal, ["Improved Denoising Diffusion Probabilistic Models"](https://arxiv.org/abs/2102.09672) (2021).
 [^3]: Dhariwal and Nichol, ["Diffusion Models Beat GANs on Image Synthesis"](https://arxiv.org/abs/2105.05233) (2021).

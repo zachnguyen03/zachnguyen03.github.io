@@ -88,7 +88,7 @@ P=_site/reviews/diffusion-models/index.html
 has $P 'arxiv.org/abs/2006.11239' "DDPM arXiv"
 hasnt $P '2112.10752' "LDM link removed"
 hasnt $P '<aside>' "no Notion aside"
-count_is $P '<h2 id=' 7 "7 sections"
+count_is $P '<h2 id=' 6 "6 sections"
 has $P 'class="callout"' "callout"
 D=$(dom /reviews/diffusion-models/); count_is <(echo "$D") '<aside class="sidenote"' 3 "3 sidenotes"
 

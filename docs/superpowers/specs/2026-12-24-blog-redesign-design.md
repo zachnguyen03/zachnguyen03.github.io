@@ -116,7 +116,7 @@ paper:                        # reviews only
 
 ## Owner decisions (answered after builder check)
 
-- **Diffusion post: expand.** Rewrite into a full review with `##` sections (e.g. TL;DR, forward process, reverse process & training objective, noise schedules, architecture, improvements, my take), key equations, margin notes, and a short "My take". Keep the owner's existing points. Owner reviews it for accuracy before it is pushed. This post is also the test bed for KaTeX, TOC and sidenotes; no separate test post.
+- **Diffusion post: expand.** Rewrite into a full review with `##` sections (e.g. TL;DR, forward process, reverse process & training objective, noise schedules, architecture, improvements), key equations, margin notes. Keep the owner's existing points. Owner reviews it for accuracy before it is pushed. This post is also the test bed for KaTeX, TOC and sidenotes; no separate test post.
 - **Reviewed paper: DDPM.** Paper block = *Denoising Diffusion Probabilistic Models*, Ho, Jain, Abbeel, NeurIPS 2020, arXiv 2006.11239, code `https://github.com/hojonathanho/diffusion`. Improved DDPM (Nichol & Dhariwal 2021) and *Diffusion Models Beat GANs* (Dhariwal & Nichol 2021) become margin-note references. Drop the old "Original paper link" (it pointed at Latent Diffusion).
 - **Owner name: Anh Nguyen** (footer, About, `author` in config for SEO).
 - **Bio:** "I'm a Ph.D. in Computer Vision, working on geospatial and remote sensing AI." About page = that bio, what the blog is for, links to GitHub (`zachnguyen03`) and X (`anhsterr`). No CV / Scholar / LinkedIn links until the owner provides them. Do not publish the email address.
