@@ -45,4 +45,19 @@ has _site/notes/index.html 'Fixture minimal note' "drafts note on /notes/"
 hasnt _site/reviews/index.html 'Fixture minimal note' "note not on /reviews/"
 if test -f _site/reviews/diffusion-models/index.html; then ok "permalink shape"; else bad "permalink shape"; fi
 
+# Task 3: post layout
+P=_site/reviews/fixture-review-edge/index.html
+has $P 'class="paper"' "paper block"
+count_is $P 'class="btn btn-primary"' 1 "arXiv button"
+hasnt $P '>Code' "no Code button without paper.code"
+has $P 'id="tldr"' "tldr box"
+has $P '\\\(\\beta_t\\\)' "kramdown inline math delimiters"
+has $P 'katex@0.16.11' "katex loaded"
+has $P '<figcaption' "figure include"
+has $P 'MIN READ' "reading time"
+N=_site/notes/fixture-minimal-note/index.html
+hasnt $N 'class="paper"' "note: no paper block"
+hasnt $N 'id="tldr"' "note: no tldr"
+has $N '>NOTE<' "note label"
+
 echo; [ "$FAILS" -eq 0 ] && echo "ALL PASS" || { echo "$FAILS FAILED"; exit 1; }
