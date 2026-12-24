@@ -29,11 +29,13 @@
   function toSidenotes(body) {
     var refs = body.querySelectorAll('sup[role="doc-noteref"] a[href^="#fn:"]');
     if (!refs.length) return;
-    refs.forEach(function (ref) {
+    refs.forEach(function (ref, i) {
       var li = document.getElementById(ref.getAttribute('href').slice(1));
       if (!li) return;
       var side = document.createElement('aside');
       side.className = 'sidenote';
+      side.id = 'sn-' + ref.textContent + '-' + i;
+      ref.setAttribute('href', '#' + side.id);
       var num = document.createElement('span');
       num.className = 'sn-num';
       num.textContent = ref.textContent;

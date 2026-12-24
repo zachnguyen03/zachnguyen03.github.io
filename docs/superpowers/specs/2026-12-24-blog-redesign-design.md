@@ -43,7 +43,7 @@ Comments, dark mode, search, pagination, newsletter, analytics, multiple authors
 | Token | Value |
 |---|---|
 | Page background | `#fbfbf9` |
-| Ink | `#121212`; body text `#262626`; muted `#6b6b6b`; faint `#8a8a8a` |
+| Ink | `#121212`; body text `#262626`; muted `#6b6b6b`; faint `#737373` (darkened from #8a8a8a for WCAG AA) |
 | Rules | strong `1px #121212`, light `1px #e5e5e0` |
 | Accent | deep green `#2f5d50`; tint `#eef3f0` (TL;DR, callouts); accent ink on tint `#24493f` |
 | Display | Instrument Serif 400 (titles, h2, list titles) |
@@ -55,7 +55,7 @@ Fonts from Google Fonts. Labels are small uppercase Inter with slight letter-spa
 
 ### Home page
 
-Top nav: site name `Anhstein` left; `Reviews · Notes · Tags · About` right. Hero: large display tagline "Deep learning, *read closely.*" (italic part in accent green) with one muted line under it. Then posts, newest first: the newest as a featured entry (type label + date row, large title, one-line description), the rest as single rows (title left, short date right) separated by light rules. Strong rule above the list. No pagination.
+Top nav: site name `Anhstein` left; `Reviews · Notes · Tags · About` right. Hero: large display tagline "Deep learning & remote sensing, *read closely.*" (italic part in accent green) with one muted line under it. Then posts, newest first: the newest as a featured entry (type label + date row, large title, one-line description), the rest as single rows (title left, short date right) separated by light rules. Strong rule above the list. No pagination.
 
 ### Post page (layout "B")
 

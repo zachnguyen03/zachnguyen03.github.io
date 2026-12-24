@@ -1,5 +1,5 @@
 title: Anhstein
-description: Reviews of papers, ideas and tools in AI and ML.
+description: Reviews of papers, ideas and tools in deep learning and remote sensing.
 author: Anh Nguyen
 url: "https://zachnguyen03.github.io"
 baseurl: ""
@@ -16,6 +16,7 @@ markdown: kramdown
 kramdown:
   input: GFM
   syntax_highlighter: rouge
+  math_engine: mathjax
 
 defaults:
   - scope:

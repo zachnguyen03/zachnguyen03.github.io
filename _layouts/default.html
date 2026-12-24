@@ -11,9 +11,10 @@
   {% feed_meta %}
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-nav">
     <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav class="site-links">
+    <nav class="site-links" aria-label="Primary">
       <a href="{{ '/reviews/' | relative_url }}">Reviews</a>
       <a href="{{ '/notes/' | relative_url }}">Notes</a>
       <a href="{{ '/tags/' | relative_url }}">Tags</a>

@@ -16,9 +16,9 @@
 - Plugins only: `jekyll-feed`, `jekyll-seo-tag`, `jekyll-sitemap`. No `theme`, no `remote_theme`. No Node/npm/bundler in the repo.
 - `baseurl: ""`, `url: "https://zachnguyen03.github.io"`, `permalink: /:categories/:title/`, `author: Anh Nguyen`. All internal links via `relative_url`.
 - Exclude from build: `docs/`, `tests/`, `script/`, `.superpowers/`, `Gemfile`, `Gemfile.lock`, `vendor/`.
-- Tokens (CSS custom properties, exact): `--bg:#fbfbf9; --ink:#121212; --text:#262626; --muted:#6b6b6b; --faint:#8a8a8a; --rule:#e5e5e0; --accent:#2f5d50; --tint:#eef3f0; --tint-ink:#24493f`.
+- Tokens (CSS custom properties, exact): `--bg:#fbfbf9; --ink:#121212; --text:#262626; --muted:#6b6b6b; --faint:#737373; --rule:#e5e5e0; --accent:#2f5d50; --tint:#eef3f0; --tint-ink:#24493f`.
 - Fonts (Google Fonts, one `<link>`): Instrument Serif 400 + italic (display), Inter 400/500/600 (UI), Newsreader 400/600 + italic with opsz (body), JetBrains Mono 400 (code).
-- Copy, exact: site title `Anhstein`; hero `Deep learning,` / *`read closely.`* (italic in accent); hero sub-line `Reviews of papers, ideas and tools in AI and ML.`; nav `Reviews · Notes · Tags · About`; type labels `PAPER REVIEW` (category `reviews`) and `NOTE` (category `notes`); footer `Anh Nguyen` + GitHub `zachnguyen03` + X `anhsterr` + RSS. Bio: "I'm a Ph.D. in Computer Vision, working on geospatial and remote sensing AI." Email never rendered.
+- Copy, exact: site title `Anhstein`; hero `Deep learning & remote sensing,` / *`read closely.`* (italic in accent); hero sub-line `Reviews of papers, ideas and tools in deep learning and remote sensing.`; nav `Reviews · Notes · Tags · About`; type labels `PAPER REVIEW` (category `reviews`) and `NOTE` (category `notes`); footer `Anh Nguyen` + GitHub `zachnguyen03` + X `anhsterr` + RSS. Bio: "I'm a Ph.D. in Computer Vision, working on geospatial and remote sensing AI." Email never rendered.
 - Post front matter fields: `title, description, category, tags, tldr, paper{title, authors, venue, arxiv, code?}`.
 - Math authoring: `$$…$$` only; write `\mid`, never a bare `|`, inside math (kramdown tables).
 - Breakpoint: three-column post grid at `min-width: 1200px` (`180px minmax(0,640px) 200px`, gap 48px); below it, single column, TOC hidden, sidenotes inline.
@@ -104,7 +104,7 @@ test -f _site/sitemap.xml
 - [ ] **Step 1: Add checks**
 
 ```bash
-has _site/index.html 'Deep learning,' "hero"
+has _site/index.html 'Deep learning &amp; remote sensing,' "hero"
 has _site/index.html 'read closely\.' "hero italic"
 count_is _site/index.html 'class="post-featured"' 1 "one featured"
 has _site/index.html 'Diffusion Models' "post listed on home"

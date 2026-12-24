@@ -1,5 +1,5 @@
 :root {
-  --bg: #fbfbf9; --ink: #121212; --text: #262626; --muted: #6b6b6b; --faint: #8a8a8a;
+  --bg: #fbfbf9; --ink: #121212; --text: #262626; --muted: #6b6b6b; --faint: #737373;
   --rule: #e5e5e0; --accent: #2f5d50; --tint: #eef3f0; --tint-ink: #24493f;
   --display: "Instrument Serif", Georgia, serif;
   --ui: Inter, system-ui, sans-serif;
@@ -100,10 +100,12 @@ li > .sidenote { margin: .6em 0 0; }
 .fig figcaption { margin-top: 8px; color: var(--muted); font: 400 14px/1.5 var(--ui); }
 .fig figcaption::before { content: "Fig. " counter(fig) ". "; font-weight: 600; color: var(--ink); }
 /* Rouge */
-.highlight .c, .highlight .c1, .highlight .cm { color: var(--faint); font-style: italic; }
+.highlight .c, .highlight .c1, .highlight .cm { color: var(--muted); font-style: italic; }
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kr { color: var(--accent); font-weight: 600; }
 .highlight .s, .highlight .s1, .highlight .s2 { color: #8a5a2b; }
 .highlight .m, .highlight .mi, .highlight .mf { color: #6b4e9b; }
 .highlight .nf, .highlight .nc { color: var(--tint-ink); font-weight: 600; }
 @media (max-width: 600px) { .post-title { font-size: 36px; } .post-deck { font-size: 18px; } }
 .tag-section h2 { font-size: 28px; margin: 40px 0 8px; }
+.skip-link { position: absolute; left: -9999px; top: 8px; background: var(--bg); color: var(--ink); padding: 8px 12px; z-index: 10; }
+.skip-link:focus { left: 8px; }

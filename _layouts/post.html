@@ -5,15 +5,15 @@ layout: default
 <article class="post">
   <header class="post-head">
     <p class="kick"><span>{% if page.categories contains 'reviews' %}PAPER REVIEW{% else %}NOTE{% endif %}</span> · {{ page.date | date: "%b %d, %Y" }} · {{ minutes }} MIN READ</p>
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.description %}<p class="post-deck">{{ page.description }}</p>{% endif %}
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="post-deck">{{ page.description | escape }}</p>{% endif %}
     {% if page.paper %}
     <dl class="paper">
       <div class="row"><dt>PAPER</dt><dd>{{ page.paper.title }}</dd></div>
       <div class="row"><dt>AUTHORS</dt><dd>{{ page.paper.authors }}</dd></div>
       <div class="row"><dt>VENUE</dt><dd>{{ page.paper.venue }}</dd></div>
       <div class="btns">
-        <a class="btn btn-primary" href="{{ page.paper.arxiv }}">arXiv ↗</a>
+        {% if page.paper.arxiv %}<a class="btn btn-primary" href="{{ page.paper.arxiv }}">arXiv ↗</a>{% endif %}
         {% if page.paper.code %}<a class="btn" href="{{ page.paper.code }}">Code ↗</a>{% endif %}
         {% for tag in page.tags %}<a class="btn tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
       </div>
@@ -21,19 +21,19 @@ layout: default
     {% endif %}
   </header>
   <div class="post-grid">
-    <nav id="toc" class="toc"></nav>
+    <nav id="toc" class="toc" aria-label="Contents"></nav>
     <div class="post-body">
-      {% if page.tldr %}<div id="tldr" class="tldr"><span class="tldr-label">TL;DR</span> {{ page.tldr }}</div>{% endif %}
+      {% if page.tldr %}<div id="tldr" class="tldr"><span class="tldr-label">TL;DR</span> {{ page.tldr | escape }}</div>{% endif %}
       {{ content }}
     </div>
   </div>
 </article>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script defer>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<script>
 document.addEventListener('DOMContentLoaded', function () {
-  renderMathInElement(document.querySelector('.post-body'), {
+  window.renderMathInElement && renderMathInElement(document.querySelector('.post-body'), {
     delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}]
   });
 });

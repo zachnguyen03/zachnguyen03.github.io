@@ -35,7 +35,7 @@ has _site/feed.xml '<feed' "feed builds"
 if test -f _site/sitemap.xml; then ok "sitemap builds"; else bad "sitemap builds"; fi
 
 # Task 2: home and list pages
-has _site/index.html 'Deep learning,' "hero"
+has _site/index.html 'Deep learning &amp; remote sensing,' "hero"
 has _site/index.html 'read closely\.' "hero italic"
 count_is _site/index.html 'class="post-featured"' 1 "one featured"
 has _site/index.html 'Diffusion Models' "post listed on home"
@@ -68,6 +68,8 @@ count_is <(echo "$D") 'href="#tldr"' 1 "tldr in toc"
 count_is <(echo "$D") '<li><a href="#' 3 "toc = tldr + 2 h2"
 has <(echo "$D") 'sn-num">1<.*sn-num">2<.*sn-num">3<' "sidenotes in order"
 has <(echo "$D") 'class="katex' "katex rendered"
+hasnt <(echo "$D") 'href="#fn:' "no dead footnote links"
+has <(echo "$D") 'id="sn-' "sidenote ids"
 DN=$(dom /notes/fixture-minimal-note/)
 has <(echo "$DN") 'toc-empty' "note: empty toc handled"
 hasnt <(echo "$D") '</li>\s*<aside class="sidenote"' "no aside as direct list child"
@@ -77,6 +79,7 @@ has _site/reviews/fixture-review-edge/index.html 'class="footnotes"' "no-JS fall
 # Task 5: tags, about, 404
 has _site/tags/index.html 'id="diffusion"' "tag anchor"
 has _site/tags/index.html 'id="generative"' "second tag anchor"
+has _site/about/index.html 'deep learning and remote sensing' "about scope"
 has _site/about/index.html "Ph\.D\. in Computer Vision" "bio"
 has _site/about/index.html 'github.com/zachnguyen03' "github link"
 has _site/about/index.html 'x.com/anhsterr' "x link"
