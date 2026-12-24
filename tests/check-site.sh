@@ -60,4 +60,16 @@ hasnt $N 'class="paper"' "note: no paper block"
 hasnt $N 'id="tldr"' "note: no tldr"
 has $N '>NOTE<' "note label"
 
+# Task 4: toc, scroll-spy, sidenotes
+D=$(dom /reviews/fixture-review-edge/)
+count_is <(echo "$D") '<aside class="sidenote"' 3 "3 sidenotes"
+hasnt <(echo "$D") 'class="footnotes"' "footnote list removed"
+count_is <(echo "$D") 'href="#tldr"' 1 "tldr in toc"
+count_is <(echo "$D") '<li><a href="#' 3 "toc = tldr + 2 h2"
+has <(echo "$D") 'sn-num">1<.*sn-num">2<.*sn-num">3<' "sidenotes in order"
+has <(echo "$D") 'class="katex' "katex rendered"
+DN=$(dom /notes/fixture-minimal-note/)
+has <(echo "$DN") 'toc-empty' "note: empty toc handled"
+has _site/reviews/fixture-review-edge/index.html 'class="footnotes"' "no-JS fallback keeps footnotes"
+
 echo; [ "$FAILS" -eq 0 ] && echo "ALL PASS" || { echo "$FAILS FAILED"; exit 1; }

@@ -67,8 +67,8 @@ img { max-width: 100%; height: auto; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn-primary:hover { color: #fff; opacity: .9; }
 .btn.tag { background: var(--tint); border-color: transparent; color: var(--tint-ink); }
-.post-grid { max-width: 640px; margin: 0 auto; padding: 24px; }
-.post-body { font-size: 18px; line-height: 1.72; }
+.post-grid { max-width: 688px; margin: 0 auto; padding: 24px; }
+.post-body { font-size: 18px; line-height: 1.72; counter-reset: fig; min-width: 0; }
 .post-body h2 { font-size: 32px; margin: 2em 0 .5em; }
 .post-body h3 { font-size: 24px; margin: 1.6em 0 .4em; }
 .post-body pre { overflow-x: auto; padding: 14px 16px; background: var(--tint); border-radius: 4px; }
@@ -78,7 +78,20 @@ img { max-width: 100%; height: auto; }
 .tldr-label { font: 600 11px/1 var(--ui); letter-spacing: .1em; margin-right: 8px; }
 .callout { margin: 1.5em 0; padding: 14px 20px; background: var(--tint); border-left: 3px solid var(--accent); color: var(--tint-ink); }
 .callout p { margin: 0; }
-.post-body { counter-reset: fig; }
+.toc { display: none; font: 400 13px/1.4 var(--ui); }
+.toc-label { font-weight: 600; font-size: 11px; letter-spacing: .1em; color: var(--faint); margin-bottom: 10px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0 0 8px; }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover, .toc a.on { color: var(--accent); }
+.sidenote { display: block; margin: 0 0 1.2em; padding: 6px 12px; border-left: 2px solid var(--rule); background: var(--tint); color: var(--muted); font: 400 13px/1.5 var(--ui); }
+.sidenote .sn-num { color: var(--accent); font-weight: 600; margin-right: 6px; }
+@media (min-width: 1200px) {
+  .post-grid { display: grid; grid-template-columns: 180px minmax(0, 640px) 200px; gap: 48px; max-width: none; justify-content: center; }
+  .post-grid.toc-empty { grid-template-columns: minmax(0, 640px) 200px; }
+  .toc { display: block; position: sticky; top: 32px; align-self: start; }
+  .sidenote { float: right; clear: right; width: 200px; margin: 0 -248px 1em 0; padding: 0 0 0 10px; background: none; }
+}
 .fig { margin: 2em 0; counter-increment: fig; }
 .fig figcaption { margin-top: 8px; color: var(--muted); font: 400 14px/1.5 var(--ui); }
 .fig figcaption::before { content: "Fig. " counter(fig) ". "; font-weight: 600; color: var(--ink); }
