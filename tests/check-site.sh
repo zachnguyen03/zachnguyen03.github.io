@@ -83,4 +83,13 @@ has _site/about/index.html 'x.com/anhsterr' "x link"
 hasnt _site/about/index.html '@gmail' "no email"
 has _site/404.html 'href="/"' "404 links home"
 
+# Task 6: diffusion review
+P=_site/reviews/diffusion-models/index.html
+has $P 'arxiv.org/abs/2006.11239' "DDPM arXiv"
+hasnt $P '2112.10752' "LDM link removed"
+hasnt $P '<aside>' "no Notion aside"
+count_is $P '<h2 id=' 7 "7 sections"
+has $P 'class="callout"' "callout"
+D=$(dom /reviews/diffusion-models/); count_is <(echo "$D") '<aside class="sidenote"' 3 "3 sidenotes"
+
 echo; [ "$FAILS" -eq 0 ] && echo "ALL PASS" || { echo "$FAILS FAILED"; exit 1; }
