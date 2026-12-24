@@ -1,3 +1,9 @@
+---
+title: "Diffusion Models"
+description: "Why denoising step by step works, and the U-Net behind DDPM."
+category: reviews
+tags: [diffusion, generative]
+---
 # Diffusion Models for Generative Models
 
 Original paper link: [click here](https://arxiv.org/pdf/2112.10752.pdf)

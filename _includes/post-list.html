@@ -1,0 +1,16 @@
+<div class="post-list">
+{% for post in include.posts %}
+  {% if forloop.first and include.featured %}
+  <article class="post-featured">
+    <p class="kick">{% if post.categories contains 'reviews' %}PAPER REVIEW{% else %}NOTE{% endif %} · {{ post.date | date: "%b %d, %Y" }}</p>
+    <h2 class="post-featured-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p class="post-featured-desc">{{ post.description }}</p>
+  </article>
+  <ul class="post-rows">
+  {% else %}
+    {% if forloop.first %}<ul class="post-rows">{% endif %}
+    <li class="post-row"><a class="post-row-title" href="{{ post.url | relative_url }}">{{ post.title }}</a> <time class="post-row-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d" }}</time></li>
+  {% endif %}
+  {% if forloop.last %}</ul>{% endif %}
+{% endfor %}
+</div>

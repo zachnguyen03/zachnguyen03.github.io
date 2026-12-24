@@ -25,7 +25,7 @@ kill -0 $SERVER 2>/dev/null || { echo "FAIL http.server did not start (port 8765
 if dom / | grep -q 'class="site-nav"'; then ok "dom smoke (/)"; else bad "dom smoke (/)"; fi
 
 has _site/index.html 'href="/assets/css/main.css"' "main.css linked"
-hasnt _site/index.html 'cayman|minima|style\.scss' "old themes gone"
+hasnt _site/index.html 'cayman|minima\b|style\.scss' "old themes gone"
 has _site/index.html 'fonts.googleapis.com/css2\?family=Instrument\+Serif' "fonts loaded"
 has _site/index.html 'class="site-nav"' "nav present"
 has _site/index.html '>Reviews<.*>Notes<.*>Tags<.*>About<' "nav order"
@@ -33,5 +33,16 @@ has _site/index.html 'Anh Nguyen' "footer name"
 hasnt _site/index.html '@gmail' "email not rendered"
 has _site/feed.xml '<feed' "feed builds"
 if test -f _site/sitemap.xml; then ok "sitemap builds"; else bad "sitemap builds"; fi
+
+# Task 2: home and list pages
+has _site/index.html 'Deep learning,' "hero"
+has _site/index.html 'read closely\.' "hero italic"
+count_is _site/index.html 'class="post-featured"' 1 "one featured"
+has _site/index.html 'Diffusion Models' "post listed on home"
+has _site/reviews/index.html 'Diffusion Models' "post on /reviews/"
+hasnt _site/reviews/index.html 'class="post-featured"' "no featured on list pages"
+has _site/notes/index.html 'Fixture minimal note' "drafts note on /notes/"
+hasnt _site/reviews/index.html 'Fixture minimal note' "note not on /reviews/"
+if test -f _site/reviews/diffusion-models/index.html; then ok "permalink shape"; else bad "permalink shape"; fi
 
 echo; [ "$FAILS" -eq 0 ] && echo "ALL PASS" || { echo "$FAILS FAILED"; exit 1; }
