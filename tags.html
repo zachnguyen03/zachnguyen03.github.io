@@ -1,0 +1,13 @@
+---
+layout: page
+title: Tags
+permalink: /tags/
+---
+{% assign tags = site.tags | sort %}
+{% for tag in tags %}
+<section id="{{ tag[0] | slugify }}" class="tag-section">
+  <h2>{{ tag[0] }}</h2>
+  {% assign posts = tag[1] %}
+  {% include post-list.html posts=posts %}
+</section>
+{% endfor %}

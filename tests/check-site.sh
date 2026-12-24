@@ -74,4 +74,13 @@ hasnt <(echo "$D") '</li>\s*<aside class="sidenote"' "no aside as direct list ch
 has <(echo "$D") 'class="on"' "toc active at load"
 has _site/reviews/fixture-review-edge/index.html 'class="footnotes"' "no-JS fallback keeps footnotes"
 
+# Task 5: tags, about, 404
+has _site/tags/index.html 'id="diffusion"' "tag anchor"
+has _site/tags/index.html 'id="generative"' "second tag anchor"
+has _site/about/index.html "Ph\.D\. in Computer Vision" "bio"
+has _site/about/index.html 'github.com/zachnguyen03' "github link"
+has _site/about/index.html 'x.com/anhsterr' "x link"
+hasnt _site/about/index.html '@gmail' "no email"
+has _site/404.html 'href="/"' "404 links home"
+
 echo; [ "$FAILS" -eq 0 ] && echo "ALL PASS" || { echo "$FAILS FAILED"; exit 1; }

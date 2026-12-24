@@ -106,3 +106,4 @@ li > .sidenote { margin: .6em 0 0; }
 .highlight .m, .highlight .mi, .highlight .mf { color: #6b4e9b; }
 .highlight .nf, .highlight .nc { color: var(--tint-ink); font-weight: 600; }
 @media (max-width: 600px) { .post-title { font-size: 36px; } .post-deck { font-size: 18px; } }
+.tag-section h2 { font-size: 28px; margin: 40px 0 8px; }
