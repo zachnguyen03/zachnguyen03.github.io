@@ -70,6 +70,8 @@ has <(echo "$D") 'sn-num">1<.*sn-num">2<.*sn-num">3<' "sidenotes in order"
 has <(echo "$D") 'class="katex' "katex rendered"
 DN=$(dom /notes/fixture-minimal-note/)
 has <(echo "$DN") 'toc-empty' "note: empty toc handled"
+hasnt <(echo "$D") '</li>\s*<aside class="sidenote"' "no aside as direct list child"
+has <(echo "$D") 'class="on"' "toc active at load"
 has _site/reviews/fixture-review-edge/index.html 'class="footnotes"' "no-JS fallback keeps footnotes"
 
 echo; [ "$FAILS" -eq 0 ] && echo "ALL PASS" || { echo "$FAILS FAILED"; exit 1; }

@@ -15,17 +15,15 @@
   }
 
   function spy(toc) {
-    var links = toc.querySelectorAll('a');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.classList.toggle('on', a.hash === '#' + e.target.id); });
-      });
-    }, { rootMargin: '0px 0px -70% 0px' });
-    links.forEach(function (a) {
-      var t = document.getElementById(a.hash.slice(1));
-      if (t) io.observe(t);
-    });
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+    var targets = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+    function update() {
+      var cur = 0, y = window.innerHeight * 0.3;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= y) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
   }
 
   function toSidenotes(body) {
@@ -49,6 +47,7 @@
       });
       while (tmp.firstChild) side.appendChild(tmp.firstChild);
       var at = ref.closest('p, li, blockquote') || ref.parentNode;
+      if (at.tagName === 'LI') { at.appendChild(side); return; }
       // keep order when several refs share one block
       while (at.nextElementSibling && at.nextElementSibling.classList.contains('sidenote')) at = at.nextElementSibling;
       at.parentNode.insertBefore(side, at.nextSibling);
