@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Builds the site (with drafts) and runs assertions. Run from anywhere.
+cd "$(dirname "$0")/.."
+FAILS=0
+flat() { tr '\n' ' ' < "$1"; }
+ok()   { echo "PASS $1"; }
+bad()  { echo "FAIL $1"; FAILS=$((FAILS+1)); }
+has()  { if flat "$1" | grep -qE "$2"; then ok "$3"; else bad "$3"; fi; }
+hasnt(){ if flat "$1" | grep -qE "$2"; then bad "$3"; else ok "$3"; fi; }
+count_is() { local n; n=$(flat "$1" | grep -oE "$2" | wc -l); if [ "$n" -eq "$3" ]; then ok "$4"; else bad "$4 (got $n, want $3)"; fi; }
+# dom <url-path>: DOM of a page served from _site, after JS runs
+dom() { google-chrome --headless=new --disable-gpu --virtual-time-budget=5000 --dump-dom "http://localhost:8765$1" 2>/dev/null; }
+
+python3 -m http.server -d _site 8765 >/dev/null 2>&1 &
+SERVER=$!
+trap 'kill $SERVER 2>/dev/null' EXIT
+
+script/site.sh build --drafts >/tmp/site-build.log 2>&1 || { cat /tmp/site-build.log; echo "FAIL build"; exit 1; }
+# the server was started before the build; it serves whatever is in _site at request time
+
+has _site/index.html 'href="/assets/css/main.css"' "main.css linked"
+hasnt _site/index.html 'cayman|minima|style\.scss' "old themes gone"
+has _site/index.html 'fonts.googleapis.com/css2\?family=Instrument\+Serif' "fonts loaded"
+has _site/index.html 'class="site-nav"' "nav present"
+has _site/index.html '>Reviews<.*>Notes<.*>Tags<.*>About<' "nav order"
+has _site/index.html 'Anh Nguyen' "footer name"
+hasnt _site/index.html '@gmail' "email not rendered"
+has _site/feed.xml '<feed' "feed builds"
+if test -f _site/sitemap.xml; then ok "sitemap builds"; else bad "sitemap builds"; fi
+
+echo; [ "$FAILS" -eq 0 ] && echo "ALL PASS" || { echo "$FAILS FAILED"; exit 1; }
