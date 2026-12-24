@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="360pt" viewBox="0 0 648 360" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T16:20:23.882213</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 360 
+L 648 360 
+L 648 0 
+L 0 0 
+z
+" style="fill: #fbfbf9"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 40.44 325.54 
+L 637.2 325.54 
+L 637.2 24.72 
+L 40.44 24.72 
+z
+" style="fill: #fbfbf9"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 67.565455 683.659048 
+L 170.900519 683.659048 
+L 170.900519 196.617143 
+L 67.565455 196.617143 
+z
+" clip-path="url(#p1d00dc2b43)" style="fill: #b9c4bf"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 196.734286 683.659048 
+L 300.069351 683.659048 
+L 300.069351 166.177024 
+L 196.734286 166.177024 
+z
+" clip-path="url(#p1d00dc2b43)" style="fill: #2f5d50"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 377.570649 683.659048 
+L 480.905714 683.659048 
+L 480.905714 94.48159 
+L 377.570649 94.48159 
+z
+" clip-path="url(#p1d00dc2b43)" style="fill: #b9c4bf"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 506.739481 683.659048 
+L 610.074545 683.659048 
+L 610.074545 76.647262 
+L 506.739481 76.647262 
+z
+" clip-path="url(#p1d00dc2b43)" style="fill: #2f5d50"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #333333" x="119.232987" y="335.498672" transform="rotate(-0 119.232987 335.498672)">Sentinel-1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #333333" transform="translate(221.909709 335.498672)">Sentinel-1 +</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #333333" transform="translate(202.519084 345.016813)">generated LULC (TiM)</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #333333" x="429.238182" y="335.498672" transform="rotate(-0 429.238182 335.498672)">Sentinel-2</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #333333" transform="translate(531.914904 335.498672)">Sentinel-2 +</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #333333" transform="translate(512.524279 345.016813)">generated LULC (TiM)</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #333333" x="36.94" y="329.339219" transform="rotate(-0 36.94 329.339219)">50</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #333333" x="36.94" y="293.527314" transform="rotate(-0 36.94 293.527314)">55</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #333333" x="36.94" y="257.715409" transform="rotate(-0 36.94 257.715409)">60</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #333333" x="36.94" y="221.903504" transform="rotate(-0 36.94 221.903504)">65</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_9"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #333333" x="36.94" y="186.0916" transform="rotate(-0 36.94 186.0916)">70</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_10"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #333333" x="36.94" y="150.279695" transform="rotate(-0 36.94 150.279695)">75</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_11"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #333333" x="36.94" y="114.46779" transform="rotate(-0 36.94 114.46779)">80</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_12"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #333333" x="36.94" y="78.655885" transform="rotate(-0 36.94 78.655885)">85</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_13"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #333333" x="36.94" y="42.843981" transform="rotate(-0 36.94 42.843981)">90</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #333333" x="18.343281" y="175.13" transform="rotate(-90 18.343281 175.13)">Water IoU (%), axis starts at 50</text>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 40.44 325.54 
+L 637.2 325.54 
+" style="fill: none; stroke: #999999; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #333333" x="119.232987" y="190.887238" transform="rotate(-0 119.232987 190.887238)">68.00</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #333333" x="248.401818" y="160.447119" transform="rotate(-0 248.401818 160.447119)">72.25</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #333333" x="429.238182" y="88.751686" transform="rotate(-0 429.238182 88.751686)">82.26</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #333333" x="558.407013" y="70.917357" transform="rotate(-0 558.407013 70.917357)">84.75</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #333333" x="40.44" y="18.72" transform="rotate(-0 40.44 18.72)">Sen1Floods11, TerraMind v1-B: fine-tuning without and with TiM</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1d00dc2b43">
+   <rect x="40.44" y="24.72" width="596.76" height="300.82"/>
+  </clipPath>
+ </defs>
+</svg>

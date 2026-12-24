@@ -1,1 +1,1 @@
-<figure class="fig"><img src="{{ include.src | relative_url }}" alt="{{ include.alt | default: include.caption | escape }}"><figcaption>{{ include.caption }}</figcaption></figure>
+<figure class="fig"><a href="{{ include.src | relative_url }}"><img src="{{ include.src | relative_url }}" alt="{{ include.alt | default: include.caption | escape }}" loading="lazy"></a><figcaption>{{ include.caption }}</figcaption></figure>

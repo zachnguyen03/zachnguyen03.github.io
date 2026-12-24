@@ -68,7 +68,7 @@ img { max-width: 100%; height: auto; }
 .btn-primary:hover { color: #fff; opacity: .9; }
 .btn.tag { background: var(--tint); border-color: transparent; color: var(--tint-ink); }
 .post-grid { max-width: 688px; margin: 0 auto; padding: 24px; }
-.post-body { font-size: 18px; line-height: 1.72; counter-reset: fig; min-width: 0; }
+.post-body { font-size: 18px; line-height: 1.72; min-width: 0; }
 .post-body h2 { font-size: 32px; margin: 2em 0 .5em; }
 .post-body h3 { font-size: 24px; margin: 1.6em 0 .4em; }
 .post-body pre { overflow-x: auto; padding: 14px 16px; background: var(--tint); border-radius: 4px; }
@@ -96,9 +96,8 @@ li > .sidenote { margin: .6em 0 0; }
   .sidenote { float: right; clear: right; width: 200px; margin: 0 -248px 1em 0; padding: 0 0 0 10px; background: none; }
   li > .sidenote { margin: 0 -248px 1em 0; }
 }
-.fig { margin: 2em 0; counter-increment: fig; }
+.fig { margin: 2em 0; }
 .fig figcaption { margin-top: 8px; color: var(--muted); font: 400 14px/1.5 var(--ui); }
-.fig figcaption::before { content: "Fig. " counter(fig) ". "; font-weight: 600; color: var(--ink); }
 /* Rouge */
 .highlight .c, .highlight .c1, .highlight .cm { color: var(--muted); font-style: italic; }
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kr { color: var(--accent); font-weight: 600; }
