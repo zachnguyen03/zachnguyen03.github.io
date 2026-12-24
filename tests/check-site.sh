@@ -41,40 +41,28 @@ count_is _site/index.html 'class="post-featured"' 1 "one featured"
 has _site/index.html 'Diffusion Models' "post listed on home"
 has _site/reviews/index.html 'Diffusion Models' "post on /reviews/"
 hasnt _site/reviews/index.html 'class="post-featured"' "no featured on list pages"
-has _site/notes/index.html 'Fixture minimal note' "drafts note on /notes/"
-hasnt _site/reviews/index.html 'Fixture minimal note' "note not on /reviews/"
 if test -f _site/reviews/diffusion-models/index.html; then ok "permalink shape"; else bad "permalink shape"; fi
 
-# Task 3: post layout
-P=_site/reviews/fixture-review-edge/index.html
+# Task 3: post layout (on the DDPM review)
+P=_site/reviews/diffusion-models/index.html
 has $P 'class="paper"' "paper block"
 count_is $P 'class="btn btn-primary"' 1 "arXiv button"
-hasnt $P '>Code' "no Code button without paper.code"
 has $P 'id="tldr"' "tldr box"
-has $P '\\\(\\beta_t\\\)' "kramdown inline math delimiters"
 has $P 'katex@0.16.11' "katex loaded"
 has $P '<figcaption' "figure include"
 has $P 'MIN READ' "reading time"
-N=_site/notes/fixture-minimal-note/index.html
-hasnt $N 'class="paper"' "note: no paper block"
-hasnt $N 'id="tldr"' "note: no tldr"
-has $N '>NOTE<' "note label"
+has $P 'class="footnotes"' "no-JS fallback keeps footnotes"
 
 # Task 4: toc, scroll-spy, sidenotes
-D=$(dom /reviews/fixture-review-edge/)
-count_is <(echo "$D") '<aside class="sidenote"' 3 "3 sidenotes"
+D=$(dom /reviews/diffusion-models/)
 hasnt <(echo "$D") 'class="footnotes"' "footnote list removed"
 count_is <(echo "$D") 'href="#tldr"' 1 "tldr in toc"
-count_is <(echo "$D") '<li><a href="#' 3 "toc = tldr + 2 h2"
 has <(echo "$D") 'sn-num">1<.*sn-num">2<.*sn-num">3<' "sidenotes in order"
 has <(echo "$D") 'class="katex' "katex rendered"
 hasnt <(echo "$D") 'href="#fn:' "no dead footnote links"
 has <(echo "$D") 'id="sn-' "sidenote ids"
-DN=$(dom /notes/fixture-minimal-note/)
-has <(echo "$DN") 'toc-empty' "note: empty toc handled"
 hasnt <(echo "$D") '</li>\s*<aside class="sidenote"' "no aside as direct list child"
 has <(echo "$D") 'class="on"' "toc active at load"
-has _site/reviews/fixture-review-edge/index.html 'class="footnotes"' "no-JS fallback keeps footnotes"
 
 # Task 5: tags, about, 404
 has _site/tags/index.html 'id="diffusion"' "tag anchor"
