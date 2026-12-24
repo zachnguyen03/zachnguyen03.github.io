@@ -11,12 +11,18 @@ count_is() { local n; n=$(flat "$1" | grep -oE "$2" | wc -l); if [ "$n" -eq "$3"
 # dom <url-path>: DOM of a page served from _site, after JS runs
 dom() { google-chrome --headless=new --disable-gpu --virtual-time-budget=5000 --dump-dom "http://localhost:8765$1" 2>/dev/null; }
 
-python3 -m http.server -d _site 8765 >/dev/null 2>&1 &
-SERVER=$!
-trap 'kill $SERVER 2>/dev/null' EXIT
+LOG=$(mktemp); SERVER=
+trap 'rm -f "$LOG"; [ -n "$SERVER" ] && kill $SERVER 2>/dev/null' EXIT
 
-script/site.sh build --drafts >/tmp/site-build.log 2>&1 || { cat /tmp/site-build.log; echo "FAIL build"; exit 1; }
-# the server was started before the build; it serves whatever is in _site at request time
+script/site.sh build --drafts >"$LOG" 2>&1 || { cat "$LOG"; echo "FAIL build"; exit 1; }
+# surface warnings from a successful build (known GitHub Metadata auth notice filtered)
+grep -iE 'warn|error' "$LOG" | grep -v 'GitHub Metadata' | sed 's/^/BUILD WARNING: /'
+
+# server starts after the build (Jekyll recreates _site) and must own the port
+python3 -m http.server -d _site 8765 >/dev/null 2>&1 & SERVER=$!
+sleep 1
+kill -0 $SERVER 2>/dev/null || { echo "FAIL http.server did not start (port 8765 busy?)"; SERVER=; exit 1; }
+if dom / | grep -q 'class="site-nav"'; then ok "dom smoke (/)"; else bad "dom smoke (/)"; fi
 
 has _site/index.html 'href="/assets/css/main.css"' "main.css linked"
 hasnt _site/index.html 'cayman|minima|style\.scss' "old themes gone"
